@@ -1,7 +1,9 @@
+// app/page.jsx
 // Develop by Mario Coldor 
 // #russiaisaterroriststate 
+'use client';
 import React, { useState, useEffect } from 'react';
-import './App.css';
+import Logo from '../src/components/logo';
 //  IMPORTAÇÕES DO SWIPER
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
@@ -20,7 +22,7 @@ const translations = {
     navSkills: "Habilidades",
     navPortfolio: "Portfólio",
     navResume: "Currículo",
-    navJson: "Baixar JSON Currículo (Formato ATS)",
+    navJson: "Currículo JSON (Formato ATS)",
     navContact: "Contato",
 // CATEGORIAS DE BOAS VINDAS
     heroTitle: "Olá, eu sou o ",
@@ -28,9 +30,9 @@ const translations = {
     heroBtn: "Ver Meus Projetos",
 // CATEGORIAS SEÇÃO SOBRE
     aboutTitle: "Sobre Mim / Histórico",
-    aboutP1: "Engenheiro de software em formação, analista de Sistemas desenvolvedor full-stack (PHP, React, Java). Possui visão multidisciplinar como Engenheiro Têxtil (UNESP) com pós-graduações em Marketing e RH (UNICAMP). Combina essa base de negócios com 5 anos de experiência coordenando projetos na indústria e comércio, traduzindo necessidades corporativas em soluções técnicas eficientes. Busca recolocação em equipes de desenvolvimento ágil de software para agregar valor técnico e estratégico imediato.",
-    aboutP2: "Atualmente, amplio essa atuação técnica através da graduação em Engenharia de Software e por certificações contínuas em arquitetura e infraestrutura de nuvem (Google Cloud Platform), com foco em ambientes escaláveis e redes seguras. Com histórico consolidado nos mercados de varejo corporativo e B2B, combino proficiência no desenvolvimento de aplicações modernas — dominando ecossistemas como React, Next.js e Prisma ORM — com uma forte visão analítica. Essa capacidade de arquitetar soluções de ponta a ponta, da interface ao banco de dados, permite entregar produtos que geram eficiência operacional e impulsionam o real crescimento dos negócios.",
-// CATEGORIAS DE HABILIDADES
+    aboutP1: "Engenheiro de Software em formação, formado em Analise e Desenvolvimento de Sistemas com mais de 20 anos de experiência em análise de dados, gestão de projetos e resolução de problemas complexos (PDCA). Atualmente, estou ampliando minha atuação técnica através da graduação em Engenharia de Software e certificações do Google Cloud Platform, com foco em infraestrutura escalável em nuvem e redes seguras. 💻 Stack Técnica Principal Backend & Dados: SQL, MySQL, PHP, Java, C++, VBA / Visual Basic.  Frontend & Web: HTML5, CSS3, JavaScript, React, Otimização SEO.  Cloud & Infraestrutura: Google Cloud Platform (GCP), Compute Engine, Redes e Segurança.",
+    aboutP2: "Com histórico consolidado em ambientes B2B e sistemas de CRM corporativos, combino proficiência técnica com liderança sênior, melhoria contínua e colaboração multidisciplinar para arquitetar soluções que geram eficiência operacional e crescimento de negócios.",
+    // CATEGORIAS DE HABILIDADES
     skillsTitle: "Minhas Habilidades",
     skillsCat0: "Backend & Dados",
     skillsCat0A: "SQL / MySQL",
@@ -91,15 +93,15 @@ const translations = {
     navSkills: "Skills",
     navPortfolio: "Portfolio",
     navResume: "Resume",
-    navJson: "Download JSON Resume (ATS Format)",
+    navJson: "Resume JSON (ATS Format)",
     navContact: "Contact",
     heroTitle: "Hi, I am ",
     heroSubtitle: "Software Developer | Systems Analyst | Full Stack (React/PHP/SQL) | Cloud (GCP) | Former Engineer",
     heroBtn: "View My Projects",
     aboutTitle: "About Me / History",
-    aboutP1: "Software engenier in training, systems Analyst full-stack developer (PHP, React, Java). Brings a multidisciplinary perspective as a Textile Engineer (UNESP) with postgraduate degrees in Marketing and HR (UNICAMP). Combines this business foundation with 5 years of experience coordinating projects in industry and commerce, translating corporate needs into efficient technical solutions. Seeking a position in agile software development teams to add immediate technical and strategic value.",
-    aboutP2: "urrently, I am expanding my technical expertise through a degree in Software Engenier and ongoing certifications in cloud architecture and infrastructure (Google Cloud Platform), focusing on scalable environments and secure networks. With a solid background in the corporate retail and B2B markets, I combine proficiency in modern application development — mastering ecosystems such as React, Next.js, and Prisma ORM — with a strong analytical mindset. This ability to architect end-to-end solutions, from the user interface to the database, enables me to deliver products that drive operational efficiency and fuel real business growth.",
-// SKILLS CATEGORIES ENGLISH
+    aboutP1: "Software Engineering student with a degree in Systems Analysis and Development and over 20 years of experience in data analysis, project management, and complex problem-solving (PDCA). Currently expanding my technical expertise through a Software Engineering degree and Google Cloud Platform certifications, focusing on scalable cloud infrastructure and secure networking. 💻 Core Technical Stack Backend & Data: SQL, MySQL, PHP, Java, C++, VBA / Visual Basic.  Frontend & Web: HTML5, CSS3, JavaScript, React, SEO Optimization.  Cloud & Infrastructure: Google Cloud Platform (GCP), Compute Engine, Networking, and Security.",
+    aboutP2: "With a proven track record in B2B environments and corporate CRM systems, I combine technical proficiency with senior leadership, continuous improvement, and cross-functional collaboration to architect solutions that drive operational efficiency and business growth.",
+    // SKILLS CATEGORIES ENGLISH
     skillsTitle: "My Skills",
     skillsCat0: "Backend & Data",
     skillsCat0A: "SQL / MySQL",
@@ -158,80 +160,55 @@ const translations = {
 };
 
 export default function App() {
-  // Estado para controlar o idioma atual 
-  const [lang, setLang] = useState(localStorage.getItem("preferredLanguage") || "pt");
+  // Controle de estado para garantir renderização segura no cliente (Next.js)
+  const [isMounted, setIsMounted] = useState(false);
+  const [lang, setLang] = useState("pt");
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Atualiza o localStorage sempre que o idioma mudar
+  // Executado apenas no navegador para evitar erros de SSR (localStorage)
   useEffect(() => {
-    localStorage.setItem("preferredLanguage", lang);
-  }, [lang]);
+    setIsMounted(true);
+    const savedLang = localStorage.getItem("preferredLanguage");
+    if (savedLang) {
+      setLang(savedLang);
+    }
+  }, []);
 
   // Função para alternar o idioma
   const toggleLanguage = () => {
-    setLang((prevLang) => (prevLang === "pt" ? "en" : "pt"));
+    const nextLang = lang === "pt" ? "en" : "pt";
+    setLang(nextLang);
+    localStorage.setItem("preferredLanguage", nextLang);
   };
 
-  // Atalho para acessar as traduções do idioma atual
-  const t = translations[lang];
-
-  // Criar o estado para controlar se o menu está aberto ou fechado
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  // Função auxiliar para fechar o menu ao clicar em um link
   const closeMenu = () => setMenuOpen(false);
 
-  // Função para filtrar apenas os últimos 3 meses (90 dias)
-    const filtrarUltimos3Meses = (contributions) => {
-      const hoje = new Date();
-      // Subtrai 90 dias em milissegundos
-      const tresMesesAtras = new Date(hoje.getTime() - (90 * 24 * 60 * 60 * 1000));
+  // Função para filtrar apenas os últimos 90 dias do calendário do GitHub
+  const filtrarUltimos3Meses = (contributions) => {
+    const hoje = new Date();
+    const tresMesesAtras = new Date(hoje.getTime() - (90 * 24 * 60 * 60 * 1000));
 
-      return contributions.filter((dia) => {
-        const dataContribuicao = new Date(dia.date);
-        return dataContribuicao >= tresMesesAtras && dataContribuicao <= hoje;
-      });
-    };
+    return contributions.filter((dia) => {
+      const dataContribuicao = new Date(dia.date);
+      return dataContribuicao >= tresMesesAtras && dataContribuicao <= hoje;
+    });
+  };
 
-      const jsonLdData = {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mario Luís Alves Antonio",
-      "alternateName": "Mario Coldor",
-      "jobTitle": "Software Developer & Systems Analyst",
-      "description": "Analista de Sistemas em formação e desenvolvedor full-stack (PHP, React, Java). Possui visão multidisciplinar como Engenheiro Têxtil com pós-graduações em Marketing e RH.",
-      "url": "https://br.linkedin.com/in/mlaantonio",
-      "sameAs": [
-        "https://github.com/mlaantonio"
-      ],
-      "email": "mailto:mlantonio@msn.com",
-      "telephone": "+55-85-99712-8493",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Rua Silva Jatahy, 1245 - AP 903, Meireles",
-        "addressLocality": "Fortaleza",
-        "addressRegion": "CE",
-        "postalCode": "60165-070",
-        "addressCountry": "BR"
-      },
-      "knowsAbout": ["PHP", "React", "Java", "MySQL", "Google Cloud Platform", "VBA", "HTML", "CSS"]
-    };
+  // Atalho para o dicionário atual
+  const t = translations[lang];
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
-      />
-    {/* Menu de Navegação Fixo com Menu Hambúrguer */}
+      {/* Menu de Navegação Fixo com Menu Hambúrguer */}
       <header className="navbar-header">
         <nav className="navbar-container">
-          {/* Logo Blindada */}
+          {/* Logo */}
           <a href="#" className="nav-logo" onClick={closeMenu}>
             <span className="logo-main">Mario Antonio</span>
             <span className="logo-sub">Coldor</span>
           </a>
 
-          {/* O Botão Hambúrguer (Aparece só no celular) */}
+          {/* O Botão Hambúrguer */}
           <button 
             className={`menu-toggle ${menuOpen ? 'open' : ''}`} 
             onClick={() => setMenuOpen(!menuOpen)}
@@ -242,7 +219,7 @@ export default function App() {
             <span className="bar"></span>
           </button>
 
-          {/* Lista de Links - Ganha a classe 'active' se o menu estiver aberto */}
+          {/* Lista de Links */}
           <ul className={`nav-menu ${menuOpen ? 'active' : ''}`}>
             <li><a href="#sobre" onClick={closeMenu}>{t.navAbout}</a></li>
             <li><a href="#habilidades" onClick={closeMenu}>{t.navSkills}</a></li>
@@ -285,23 +262,24 @@ export default function App() {
         <div className="about-content">
           <p>{t.aboutP1}</p>
           <p>{t.aboutP2}</p>
-            <div style={{ marginTop: '20px' }}>
-              <a href="/curriculo.html" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ display: 'inline-block', marginLeft: '10px' }}>
-                {t.navResume}
-              </a>
-              <a href="/curriculo.json" download="Mario_Antonio_Resume.json" className="btn-primary"  style={{ display: 'inline-block', marginLeft: '10px'}}>
-                {t.navJson}
-              </a>
-            </div>
+          <div style={{ marginTop: '20px' }}>
+            <a href="/curriculo.html" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ display: 'inline-block', marginLeft: '10px' }}>
+              {t.navResume}
+            </a>
+            <a href="/curriculo.json" download="Mario_Antonio_Resume.json" className="btn-primary" style={{ display: 'inline-block', marginLeft: '10px'}}>
+              {t.navJson}
+            </a>
+                        <a href="/curriculo.pdf" download="Mario_Antonio_Resume.pdf" className="btn-primary" style={{ display: 'inline-block', marginLeft: '10px'}}>
+              Currículo PDF
+            </a>
+          </div>
         </div>
       </section>
-      {/*-------------------------------------------------------------------------*/}
 
       {/* Seção de Habilidades */}
       <section id="habilidades" className="section-container bg-light">
         <h2>{t.skillsTitle}</h2>
         <div className="skills-grid">
-          {/*------------------------------------------- */}
           <div className="skills-category">
             <h3>{t.skillsCat0}</h3>
             <ul className="skills-buttons-list">
@@ -309,9 +287,9 @@ export default function App() {
               <li>{t.skillsCat0B}</li>
               <li>{t.skillsCat0C}</li>
               <li>{t.skillsCat0D}</li>
+              <li>{t.skillsCat0E}</li>
             </ul>
           </div>
-          {/*------------------------------------------- */}
           <div className="skills-category">
             <h3>{t.skillsCat1}</h3>
             <ul className="skills-buttons-list">
@@ -321,7 +299,6 @@ export default function App() {
               <li>{t.skillsCat1D}</li>
             </ul>
           </div>
-          {/*------------------------------------------- */}
           <div className="skills-category">
             <h3>{t.skillsCat2}</h3>
             <ul className="skills-buttons-list">
@@ -331,7 +308,6 @@ export default function App() {
               <li>{t.skillsCat2D}</li>
             </ul>
           </div>
-          {/*------------------------------------------- */}
           <div className="skills-category">
             <h3>{t.skillsCat3}</h3>
             <ul className="skills-buttons-list">
@@ -342,7 +318,6 @@ export default function App() {
               <li>{t.skillsCat3E}</li>
             </ul>
           </div>
-          {/*------------------------------------------- */}          
           <div className="skills-category">
             <h3>{t.skillsCat4}</h3>
             <ul className="skills-buttons-list text-center">
@@ -352,7 +327,6 @@ export default function App() {
               <li>{t.skillsCat4D}</li>
             </ul>
           </div>
-          {/*------------------------------------------- */}
           <div className="skills-category">
             <h3>{t.skillsCat5}</h3>
             <ul className="skills-buttons-list text-center">
@@ -362,31 +336,27 @@ export default function App() {
               <li>{t.skillsCat5D}</li>
             </ul>      
           </div>
-          {/*------------------------------------------- */}          
         </div>
       </section>
 
-      {/* Seção do Portfólio (Realizações) */}
+      {/* Seção do Portfólio */}
       <section id="portfolio" className="section-container">
         <h2>{t.portfolioTitle}</h2>
         <p className="section-subtitle">{t.portfolioSubtitle}</p>
         
-        {/* Container do Slider */}
         <Swiper
-          modules={[Navigation, Pagination, Autoplay]} // Módulos ativos
-          spaceBetween={30}                            // Espaço de 30px entre os cards
-          navigation={true}                            // Setas de navegação nas laterais
-          pagination={{ clickable: true }}             // Pontinhos de paginação embaixo
-          autoplay={{ delay: 15000, disableOnInteraction: false }} // Passa sozinho a cada 5s
+          modules={[Navigation, Pagination, Autoplay]}
+          spaceBetween={30}
+          navigation={true}
+          pagination={{ clickable: true }}
+          autoplay={{ delay: 15000, disableOnInteraction: false }}
           className="portfolio-swiper"
           breakpoints={{
-            // Configurações de responsividade (Mobile / Tablet / PC)
-            320: { slidesPerView: 1 },  // Em celulares exibe 1 card por vez
-            768: { slidesPerView: 2 },  // Em tablets exibe 2 cards por vez
-            1024: { slidesPerView: 3 }  // No PC exibe os 3 cards lado a lado na linha
+            320: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
           }}
         >
-          {/* Projeto 1 */}
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
@@ -398,7 +368,6 @@ export default function App() {
             </div>
           </SwiperSlide>
 
-          {/* Projeto 2 */}
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
@@ -409,7 +378,6 @@ export default function App() {
             </div>
           </SwiperSlide>
 
-          {/* Projeto 3 */}
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
@@ -421,7 +389,6 @@ export default function App() {
             </div>
           </SwiperSlide>
 
-          {/* Projeto 4 */}
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
@@ -433,7 +400,6 @@ export default function App() {
             </div>
           </SwiperSlide>
 
-          {/* Projeto 5 */}
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
@@ -445,7 +411,6 @@ export default function App() {
             </div>
           </SwiperSlide>
 
-          {/* Projeto 6 */}
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
@@ -456,7 +421,6 @@ export default function App() {
               </div>
             </div>
           </SwiperSlide>
-
         </Swiper>
       </section>
 
@@ -464,175 +428,121 @@ export default function App() {
       <section id="contato" className="section-container bg-light">
         <h2>{t.contactTitle}</h2>
         <p className="section-subtitle">{t.contactSubtitle}</p>
-        {/* Container dos Cards de Contato */}
-          <div className="badges-wrapper">
-
-            {/* LinkedIn card */}
-            <div className="linkedin-card">
-              <div style={{ marginBottom: '20px', textAlign: 'left' }}>
-                <a 
-                  href="https://linkedin.com/in/mlaantonio" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                  <img 
-                    src="/logolinkedin.png" 
-                    alt="LinkedIn Logo" 
-                    style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} 
-                  />
-                </a>
-              </div>
-                <div className='linkedin-text'>
-                  <p>
-                    {t.cardLinkedin}
-                  </p>
-                </div>
-                  <hr className="linha-divisoria" />
-              <div className="button-card">
-                <a href="https://linkedin.com/in/mariocoldor" target="_blank" rel="noopener noreferrer">Perfil Linkedin
-                </a>
-              </div>
-
-
+        
+        <div className="badges-wrapper">
+          {/* LinkedIn card */}
+          <div className="linkedin-card">
+            <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+              <a href="https://linkedin.com/in/mlaantonio" target="_blank" rel="noopener noreferrer">
+                <img src="/logolinkedin.png" alt="LinkedIn Logo" style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} />
+              </a>
             </div>
-            {/* GitHub Card */}
-            <div className="github-card">
-              <div style={{ marginBottom: '20px', textAlign: 'left' }}>
-                <a 
-                  href="https://github.com/Mlaantonio" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                  <img 
-                    src="/logogithub.png" 
-                    alt="GitHub Logo" 
-                    style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} 
-                  />
-                </a>
-              </div>
+            <div className='linkedin-text'>
+              <p>{t.cardLinkedin}</p>
+            </div>
+            <hr className="linha-divisoria" />
+            <div className="button-card">
+              <a href="https://linkedin.com/in/mariocoldor" target="_blank" rel="noopener noreferrer">Perfil Linkedin</a>
+            </div>
+          </div>
 
-            {/* GitHub Calendar */}
+          {/* GitHub Card com Proteção de Hydration */}
+          <div className="github-card">
+            <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+              <a href="https://github.com/Mlaantonio" target="_blank" rel="noopener noreferrer">
+                <img src="/logogithub.png" alt="GitHub Logo" style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} />
+              </a>
+            </div>
+
+            {isMounted ? (
               <GitHubCalendar 
                 username="Mlaantonio" 
                 transformData={filtrarUltimos3Meses} 
                 colorScheme="dark"
-                hideTotalCount={true}   /* Remove o texto "0 contributions in the last year" */
-                hideColorLegend={true}  /* Remove a barra de cores "Less --- More" */
-                showWeekdayLabels={false} /* Mostra os dias da semana (S, T, Q, Q, S, S, D) */
-                blockSize={8}     /* Diminui os quadradinhos (teste valores entre 8 e 12) */
-                blockMargin={6}    /* Adiciona espaço entre os quadradinhos */
+                hideTotalCount={true}
+                hideColorLegend={true}
+                showWeekdayLabels={false}
+                blockSize={8}
+                blockMargin={6}
               />
+            ) : (
+              <div style={{ padding: '20px', color: '#666', textAlign: 'center' }}>Carregando atividades...</div>
+            )}
+          </div>
+
+          {/* Card do WhatsApp */}
+          <div className="whatsapp-card">
+            <div className="whatsapp-header">
+              <a href="https://wa.me/5585997128493" target="_blank" rel="noopener noreferrer">
+                <img src="/logowhatsapp.png" alt="WhatsApp Logo" style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} />
+              </a>
             </div>
-
-                {/* Card do WhatsApp */}
-              <div className="whatsapp-card">
-
-                <div className="whatsapp-header">
-                  <a 
-                    href="https://wa.me/5585997128493"
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <img 
-                      src="/logowhatsapp.png" 
-                      alt="WhatsApp Logo" 
-                      style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} 
-                    />
-                  </a>
-                </div>
-                <div className="button-card">
-                  <a href="https://wa.me/5585997128493" target="_blank" rel="noopener noreferrer">+55 85 99712-8493
-                  </a>
-                </div>
-              <hr className="linha-divisoria" />
-                  <div className='whatsapp-header'>
-                  <a 
-                    href="https://wa.me/5585997128493"
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <div className='tele-title'><img 
-                      src="/logofone.png" 
-                      alt="telefone Logo" 
-                      style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} 
-                    />{t.teleTitulo}</div>
-                  </a>
-                    <div className="button-card">
-                      <a href="tel:+5585997128493" style={{textDecoration:'none' }}>+55 85 99712-8493
-                      </a>
-                    </div>                  
-                  </div>
+            <div className="button-card">
+              <a href="https://wa.me/5585997128493" target="_blank" rel="noopener noreferrer">+55 85 99712-8493</a>
             </div>
-
-              {/* Card do E-mail */}
-            <div className="email-card"> 
-              <div className='email-header'>
-                <a href="mailto:mario.a.coldor@gmail.com" target="_blank" rel="noopener noreferrer">
-                  <img 
-                    src="/logoemail.png" 
-                    alt="E-mail Logo" 
-                    style={{ height: '35px', width: 'auto', marginLeft: '0px', marginBottom: '10px' }} 
-                  />
-                </a>
-                  <div className="button-card">
-                  <a href="mailto:mario.a.coldor@gmail.com" target="_blank" rel="noopener noreferrer" style={{fontSize:'small'}}>mario.a.coldor@gmail.com
-                  </a>
+            <hr className="linha-divisoria" />
+            <div className='whatsapp-header'>
+              <a href="https://wa.me/5585997128493" target="_blank" rel="noopener noreferrer">
+                <div className='tele-title'>
+                  <img src="/logofone.png" alt="telefone Logo" style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} />
+                  {t.teleTitulo}
                 </div>
+              </a>
+              <div className="button-card">
+                <a href="tel:+5585997128493" style={{textDecoration:'none' }}>+55 85 99712-8493</a>
+              </div>                  
+            </div>
+          </div>
+
+          {/* Card do E-mail */}
+          <div className="email-card"> 
+            <div className='email-header'>
+              <a href="mailto:mario.a.coldor@gmail.com" target="_blank" rel="noopener noreferrer">
+                <img src="/logoemail.png" alt="E-mail Logo" style={{ height: '35px', width: 'auto', marginLeft: '0px', marginBottom: '10px' }} />
+              </a>
+              <div className="button-card">
+                <a href="mailto:mario.a.coldor@gmail.com" target="_blank" rel="noopener noreferrer" style={{fontSize:'small'}}>mario.a.coldor@gmail.com</a>
               </div>
             </div>
-
-              {/*Card Map */}
-            <div className='map-card'>
-                <div className='map-logo'>
-                    <a href="https://maps.app.goo.gl/YdpM4SQuM3chaC4t6" target="_blank" rel="noopener noreferrer">
-                      <div className='map-title'><img 
-                        src="/logomap.png" 
-                        alt="Map Logo" 
-                        style={{ height: '35px', width: 'auto', marginLeft: '0px' }} 
-                      />
-                      </div>
-                    </a>
-                </div>
-              <hr className="linha-divisoria" />
-                <div>
-                    <a href="https://maps.app.goo.gl/YdpM4SQuM3chaC4t6" target="_blank" rel="noopener noreferrer">
-                      <div className='map-title'><img 
-                        src="/logobra.png" 
-                        alt="Mapa Brasil" 
-                        style={{ height: '30px', width: 'auto', marginLeft: '0px' }} 
-                      />
-                      </div>
-                    </a>
-                </div>
-              <hr className="linha-divisoria" />
-                  <div>
-                    <img 
-                        src="/logofilhos.png" 
-                        alt="logo filhos" 
-                        style={{ height: '20px', width: 'auto', marginLeft: '0px' }} 
-                      />
-                  </div>
-              <hr className="linha-divisoria" />
-                  <div>
-                    <img 
-                        src="/logocasado.png" 
-                        alt="logo casado" 
-                        style={{ height: '20px', width: 'auto', marginLeft: '0px' }} 
-                      />
-                  </div>
-            </div>
-
-
-
-
-
           </div>
-          
+
+          {/* Card Map */}
+          <div className='map-card'>
+            <div className='map-logo'>
+              <a href="https://maps.app.goo.gl/YdpM4SQuM3chaC4t6" target="_blank" rel="noopener noreferrer">
+                <div className='map-title'>
+                  <img src="/logomap.png" alt="Map Logo" style={{ height: '35px', width: 'auto', marginLeft: '0px' }} />
+                </div>
+              </a>
+            </div>
+            <hr className="linha-divisoria" />
+            <div>
+              <a href="https://maps.app.goo.gl/YdpM4SQuM3chaC4t6" target="_blank" rel="noopener noreferrer">
+                <div className='map-title'>
+                  <img src="/logobra.png" alt="Mapa Brasil" style={{ height: '30px', width: 'auto', marginLeft: '0px' }} />
+                </div>
+              </a>
+            </div>
+            <hr className="linha-divisoria" />
+            <div>
+              <img src="/logofilhos.png" alt="logo filhos" style={{ height: '20px', width: 'auto', marginLeft: '0px' }} />
+            </div>
+            <hr className="linha-divisoria" />
+            <div>
+              <img src="/logocasado.png" alt="logo casado" style={{ height: '20px', width: 'auto', marginLeft: '0px' }} />
+            </div>
+          </div>
+
+        </div>
       </section>
 
       {/* Rodapé */}
       <footer>
-        <p>©2026 Mario Luís Alves Antonio by Mario Coldor. {t.footerText}</p>
+        <p>©2026 Mario Luís Alves Antonio by Mario Coldor. {t.footerText}
+            <a href="/cadastro" target="_blank" className="btn-mini" style={{ display: 'inline-block', marginLeft: '10px'}}>
+              CADASTRO
+            </a>
+        </p>
       </footer>
     </div>
   );
