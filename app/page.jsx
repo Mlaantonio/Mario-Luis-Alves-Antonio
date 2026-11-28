@@ -3,6 +3,7 @@
 // #russiaisaterroriststate 
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Logo from '../src/components/logo';
 //  IMPORTAÇÕES DO SWIPER
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -13,6 +14,28 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { GitHubCalendar } from 'react-github-calendar';
+
+// Captura de tela ao vivo do site (thum.io: gratuito, sem chave, com cache)
+// ou imagem local da pasta public (prop "image") para projetos sem versão online
+function CardScreenshot({ url, image, alt, fallback }) {
+  if (image) {
+    const img = <img src={image} alt={alt} loading="lazy" />;
+    return url ? (
+      <a href={url} target="_blank" rel="noopener noreferrer" className="card-shot">{img}</a>
+    ) : (
+      <div className="card-shot">{img}</div>
+    );
+  }
+  if (!url) {
+    return <div className="card-shot card-shot--placeholder">{fallback}</div>;
+  }
+  const src = `https://image.thum.io/get/width/1200/crop/750/${url}`;
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="card-shot">
+      <img src={src} alt={alt} loading="lazy" />
+    </a>
+  );
+}
 
 // Dicionário completo com os textos em Português e Inglês
 const translations = {
@@ -80,7 +103,10 @@ const translations = {
     proj5Title: "Infraestrutura Ágil em Nuvem - GOOGLE PLATFORM",
     proj5Desc: "Implementação e configuração de ambientes de desenvolvimento, redes seguras e balanceamento de carga utilizando a infraestrutura do laboratório Google Cloud Platform.",
     proj6Title: "MarioPlay PRO - Hub de Jogos com React",
+    projNoPreview: "Projeto interno (sem versão online)",
     proj6Desc: "Desenvolvimento e implantação de um portal moderno de jogos web, migrando componentes interativos como Bingo e Jogo da Forca para Next.js para praticar habilidades avançadas em React, roteamento e arquitetura frontend responsiva.",
+    proj7Title: "Different Pipocas - Site Institucional",
+    proj7Desc: "Criação de site institucional responsivo para empresa de pipocas gourmet em Fortaleza/CE, com apresentação de produtos para eventos e festas, integração com WhatsApp e Instagram e otimização para buscadores (SEO).",
 // CATEGORIAS DE CONTATO
     contactTitle: "Contato",
     contactSubtitle: "Vamos conversar sobre tecnologia ou oportunidades de projetos?",
@@ -149,7 +175,10 @@ const translations = {
     proj5Title: "Agile Cloud Infrastructure - GOOGLE PLATFORM",
     proj5Desc: "Implementation and configuration of development environments, secure networks, and load balancing using the Google Cloud Platform infrastructure laboratory.",
     proj6Title: "MarioPlay PRO - React Gaming Hub",
+    projNoPreview: "Internal project (no public version)",
     proj6Desc: "Development and deployment of a modern web gaming hub, migrating interactive components like Bingo and Hangman to Next.js to practice advanced React skills, routing, and responsive frontend architecture.",
+    proj7Title: "Different Pipocas - Corporate Website",
+    proj7Desc: "Development of a responsive corporate website for a gourmet popcorn company in Fortaleza, Brazil, showcasing products for events and parties, with WhatsApp and Instagram integration and search engine optimization (SEO).",
 // Seção contato
     contactTitle: "Contact",
     contactSubtitle: "Let's talk about technology or project opportunities?",
@@ -353,14 +382,15 @@ export default function App() {
           className="portfolio-swiper"
           breakpoints={{
             320: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 }
+            768: { slidesPerView: 1.67 }, /* ~20% mais largo que 2 por tela */
+            1024: { slidesPerView: 2.5 }  /* ~20% mais largo que 3 por tela */
           }}
         >
           <SwiperSlide>
             <div className="portfolio-card">
               <div className="card-body">
                 <h3>{t.proj1Title}</h3>
+                <CardScreenshot url="https://www.legumina.com.br" alt={t.proj1Title} fallback={t.projNoPreview} />
                 <p>{t.proj1Desc}</p>
                 <p><a href="https://www.legumina.com.br" target="_blank" rel="noopener noreferrer" className="btn-primary">www.legumina.com.br</a></p>
                 <span className="badge">VBA</span> <span className="badge">MySQL</span>
@@ -372,6 +402,7 @@ export default function App() {
             <div className="portfolio-card">
               <div className="card-body">
                 <h3>{t.proj2Title}</h3>
+                <CardScreenshot image="/telaapp.png" alt={t.proj2Title} fallback={t.projNoPreview} />
                 <p>{t.proj2Desc}</p>
                 <span className="badge">VBA</span> <span className="badge">MySQL</span>
               </div>
@@ -382,6 +413,7 @@ export default function App() {
             <div className="portfolio-card">
               <div className="card-body">
                 <h3>{t.proj3Title}</h3>
+                <CardScreenshot url="https://www.sangatiberga.com.br" alt={t.proj3Title} fallback={t.projNoPreview} />
                 <p>{t.proj3Desc}</p>
                 <p><a href="https://www.sangatiberga.com.br" target="_blank" rel="noopener noreferrer" className="btn-primary">www.sangatiberga.com.br</a></p>
                 <span className="badge">HTML5</span> <span className="badge">CSS3</span> <span className="badge">SEO</span> <span className="badge">Sketchup</span>
@@ -393,6 +425,7 @@ export default function App() {
             <div className="portfolio-card">
               <div className="card-body">
                 <h3>{t.proj4Title}</h3>
+                <CardScreenshot url="https://github.com/Mlaantonio" alt={t.proj4Title} fallback={t.projNoPreview} />
                 <p>{t.proj4Desc}</p>
                 <p><a href="https://github.com/Mlaantonio" target="_blank" rel="noopener noreferrer" className="btn-primary">github.com</a></p>
                 <span className="badge">HTML5</span> <span className="badge">SEO</span> <span className="badge">UX</span>
@@ -404,6 +437,7 @@ export default function App() {
             <div className="portfolio-card">
               <div className="card-body">
                 <h3>{t.proj5Title}</h3>
+                <CardScreenshot url="https://www.credly.com/users/mario-luis-alves-antonio" alt={t.proj5Title} fallback={t.projNoPreview} />
                 <p>{t.proj5Desc}</p>
                 <p><a href="https://www.credly.com/users/mario-luis-alves-antonio" target="_blank" rel="noopener noreferrer" className="btn-primary">credly.com</a></p>
                 <span className="badge">GoogleCloud</span> <span className="badge">GCP</span> <span className="badge">CloudComputing</span> <span className="badge">DevOps</span>
@@ -415,9 +449,21 @@ export default function App() {
             <div className="portfolio-card">
               <div className="card-body">
                 <h3>{t.proj6Title}</h3>
+                <CardScreenshot url="https://marioplay.vercel.app" alt={t.proj6Title} fallback={t.projNoPreview} />
                 <p>{t.proj6Desc}</p>
                 <p><a href="https://marioplay.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-primary">marioplay.vercel.app</a></p>
                 <span className="badge">React</span> <span className="badge">Next.js</span> <span className="badge">MongoDB</span> <span className="badge">NoSQL</span> <span className="badge">Backend Integration</span>
+              </div>
+            </div>
+          </SwiperSlide>
+          <SwiperSlide>
+            <div className="portfolio-card">
+              <div className="card-body">
+                <h3>{t.proj7Title}</h3>
+                <CardScreenshot url="https://www.differentpipocas.com.br" image="/differentpipocas.jpg" alt={t.proj7Title} fallback={t.projNoPreview} />
+                <p>{t.proj7Desc}</p>
+                <p><a href="https://www.differentpipocas.com.br" target="_blank" rel="noopener noreferrer" className="btn-primary">www.differentpipocas.com.br</a></p>
+                <span className="badge">HTML5</span> <span className="badge">CSS3</span> <span className="badge">SEO</span> <span className="badge">Responsivo</span>
               </div>
             </div>
           </SwiperSlide>
@@ -468,6 +514,58 @@ export default function App() {
             ) : (
               <div style={{ padding: '20px', color: '#666', textAlign: 'center' }}>Carregando atividades...</div>
             )}
+          </div>
+
+         {/* Cursor Card com Estatísticas Estáticas */}
+          <div className="cursor-card">
+            <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+              <a href="https://cursor.com/profile" target="_blank" rel="noopener noreferrer">
+                <Image 
+                  src="/logocursor.png" 
+                  alt="Cursor Logo" 
+                  width={35} 
+                  height={35} 
+                  unoptimized 
+                  style={{ height: '35px', width: 'auto', marginRight: '10px', verticalAlign: 'middle' }} 
+                />
+              </a>
+              <div>
+                <h3 style={{ margin: 0, color: '#fff', fontSize: '16px' }}>Mario Luís Alves Antonio</h3>
+                <span style={{ color: '#888', fontSize: '12px' }}>@mariocoldor</span>
+              </div>
+            </div>
+
+            {/* Estatísticas Baseadas no seu Perfil */}
+            <div style={{ display: 'flex', gap: '30px', marginBottom: '20px', color: '#fff' }}>
+              <div>
+                <span style={{ display: 'block', fontSize: '12px', color: '#888', marginBottom: '4px' }}>Tokens Usados</span>
+                <strong style={{ fontSize: '18px' }}>1.2M</strong>
+              </div>
+              <div>
+                <span style={{ display: 'block', fontSize: '12px', color: '#888', marginBottom: '4px' }}>Agentes (Locais)</span>
+                <strong style={{ fontSize: '18px' }}>3</strong>
+              </div>
+              <div>
+                <span style={{ display: 'block', fontSize: '12px', color: '#888', marginBottom: '4px' }}>Modelo Principal</span>
+                <strong style={{ fontSize: '18px' }}>Grok 4.6</strong>
+              </div>
+            </div>
+
+            <div style={{ borderRadius: '6px', overflow: 'hidden', border: '1px solid #333' }}>
+              {isMounted ? (
+                <Image 
+                  src="/cursor-heatmap.png"
+                  alt="Cursor Activity Calendar" 
+                  width={600} 
+                  height={300} 
+                  unoptimized 
+                  style={{ width: '100%', height: 'auto', display: 'block' }} 
+                />
+              ) : (
+                <div style={{ padding: '40px', color: '#666', textAlign: 'center' }}>A carregar gráfico...</div>
+              )}
+            </div>
+            
           </div>
 
           {/* Card do WhatsApp */}
